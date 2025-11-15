@@ -1,0 +1,14 @@
+server:
+  port: 8084
+
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: statsdb
+
+youtube:
+  api:
+    key: YOUR_YOUTUBE_API_KEY
+    base-url: https://www.googleapis.com/youtube/v3

@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+
+        - id: cours-service
+          uri: lb://cours-service
+          predicates:
+            - Path=/api/cours/**
+
+        - id: inscription-service
+          uri: lb://inscription-service
+          predicates:
+            - Path=/api/inscriptions/**
+
+        - id: statistique-service
+          uri: lb://statistique-service
+          predicates:
+            - Path=/api/stats/**
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+            allowedHeaders: "*"
