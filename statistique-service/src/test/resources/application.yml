@@ -1,0 +1,11 @@
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    config:
+      enabled: false
+
+youtube:
+  api:
+    key: test-key
+    url: https://www.googleapis.com/youtube/v3/search

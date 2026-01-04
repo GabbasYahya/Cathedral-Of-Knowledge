@@ -1,0 +1,27 @@
+<div class="gothic-layout">
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="logo.svg" alt="Cathedral Logo" class="logo-img">
+      <h1 class="gothic-title">Cathedral of Knowledge</h1>
+    </div>
+    <nav class="main-nav">
+      <a routerLink="/" class="nav-link">Sanctuary</a>
+      <a routerLink="/courses" class="nav-link">Scriptorium</a>
+      @if (!isLoggedIn()) {
+        <a routerLink="/login" class="nav-link">Initiation</a>
+        <a routerLink="/register" class="nav-link">Oath</a>
+      } @else {
+        <span class="nav-text">Welcome, Seeker</span>
+        <button (click)="logout()" class="nav-link btn-logout">Excommunicate</button>
+      }
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="main-footer">
+    <p>&copy; 2025 Cathedral of Knowledge. All rights reserved in perpetuity.</p>
+  </footer>
+</div>

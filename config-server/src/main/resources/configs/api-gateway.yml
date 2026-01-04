@@ -9,29 +9,45 @@ spring:
           uri: lb://user-service
           predicates:
             - Path=/api/users/**
+          filters:
+            - StripPrefix=1
 
         - id: cours-service
           uri: lb://cours-service
           predicates:
             - Path=/api/cours/**
+          filters:
+            - StripPrefix=1
 
         - id: inscription-service
           uri: lb://inscription-service
           predicates:
             - Path=/api/inscriptions/**
+          filters:
+            - StripPrefix=1
 
         - id: statistique-service
           uri: lb://statistique-service
           predicates:
             - Path=/api/stats/**
+          filters:
+            - StripPrefix=1
+
+        - id: youtube-service
+          uri: lb://statistique-service
+          predicates:
+            - Path=/api/videos/**
+          filters:
+            - StripPrefix=0
 
       globalcors:
         cors-configurations:
           '[/**]':
-            allowedOrigins: "http://localhost:4200"
+            allowedOrigins: "*"
             allowedMethods:
               - GET
               - POST
               - PUT
               - DELETE
+              - OPTIONS
             allowedHeaders: "*"

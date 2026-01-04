@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: cours-service
+
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always

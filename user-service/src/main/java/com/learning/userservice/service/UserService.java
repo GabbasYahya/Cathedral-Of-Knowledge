@@ -8,24 +8,29 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
     // Register
     public AuthResponse register(RegisterRequest request) {
 
         // Vérifier si username existe
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new RuntimeException("Username déjà utilisé");
+            throw new RuntimeException("The name '" + request.getUsername() + "' is already inscribed in the Book of Life.");
         }
 
         // Vérifier si email existe
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email déjà utilisé");
+            throw new RuntimeException("This spirit address is already known to us.");
         }
 
         // Créer user

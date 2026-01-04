@@ -27,13 +27,14 @@ public class Cours {
     @JoinColumn(name = "professeur_id", nullable = false)
     private Professeur professeur;
 
-    private Double prix;
-
     private Integer dureeHeures;
 
     private String niveau; // DEBUTANT, INTERMEDIAIRE, AVANCE
 
     private String categorie;
+
+    @Column(length = 500)
+    private String keywords;
 
     private Integer placesDisponibles;
 

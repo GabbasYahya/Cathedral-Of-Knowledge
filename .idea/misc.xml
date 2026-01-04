@@ -12,6 +12,8 @@
         <option value="$PROJECT_DIR$/api-gateway/pom.xml" />
         <option value="$PROJECT_DIR$/user-service/pom.xml" />
         <option value="$PROJECT_DIR$/cours-service/pom.xml" />
+        <option value="$PROJECT_DIR$/inscription-service/pom.xml" />
+        <option value="$PROJECT_DIR$/statistique-service/pom.xml" />
       </list>
     </option>
   </component>
